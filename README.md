@@ -1,4 +1,4 @@
-# CREZAM Sales Automation
+# chandu_sales_crm_Automation
 
 AI CRM Automation Platform
 
@@ -46,7 +46,7 @@ cd "c:/Users/chandrajit/Desktop/CRM"
 # initialize and commit
 git init
 git add .
-git commit -m "Initial commit: CREZAM Sales Automation"
+git commit -m "Initial commit: chandu_sales_crm_Automation"
 # add remote (replace URL with your GitHub repo)
 git remote add origin <YOUR_REPO_URL>
 git branch -M main
