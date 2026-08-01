@@ -1,0 +1,9 @@
+Placeholder for: Full workflow overview screenshot
+
+Replace this file with the actual image file named:
+  WORKFLOW_OVERVIEW.png
+
+How to replace:
+  1. Put the real PNG file into this `images/` folder.
+  2. Remove this placeholder file.
+  3. Commit and push, or ask me to commit for you.
