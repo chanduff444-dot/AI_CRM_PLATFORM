@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          set -e
+          find . -name '*.json' -not -path './.git/**' -not -path './node_modules/*' -print0 | xargs -0 -n1 jq -e . || (echo "JSON validation failed" && exit 1)
+
+      - name: Node.js setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli@0.32.0
+
+      - name: Lint Markdown
+        run: markdownlint "**/*.md" --config .markdownlint.json || true
