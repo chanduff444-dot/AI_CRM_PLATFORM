@@ -1,0 +1,23 @@
+# Node / n8n / common
+node_modules/
+.env
+.DS_Store
+.vscode/
+
+# macOS
+*.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Images folder is tracked
+!images/
