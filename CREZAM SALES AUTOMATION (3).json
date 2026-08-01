@@ -45,9 +45,9 @@
           "mappingMode": "defineBelow",
           "value": {
             "contact_name": "={{ $json.display_name }}",
-            "expected_revenue": 50000,
-            "description": "={{ $json.display_name }}\n{{ $json.message_follower_ids }}\n{{ $json.name }}\n{{ $json.user_id }}\n{{ $json.user_company_ids }}\n",
-            "email_from": "={{$json.Email}}\n",
+            "expected_revenue": "={{ $json.expected_revenue ? Number($json.expected_revenue) : 50000 }}",
+            "description": "={{ $json.display_name + '\\n' + (($json.message_follower_ids || []).length ? ($json.message_follower_ids || []).join(', ') : '') + '\\n' + $json.name + '\\n' + $json.user_id + '\\n' + $json.user_company_ids }}",
+            "email_from": "={{ ($json.Email || '').trim() }}",
             "name": "={{ $json.company_id }}",
             "phone": "={{ $json.phone }}"
           },
